@@ -31,6 +31,8 @@ export interface PublicationPage {
   /** Path under public/. */
   pdf: string;
   doi?: string;
+  /** First and last page in the proceedings, for Scholar. */
+  pages?: { first: string; last: string };
   licence?: string;
 }
 
@@ -51,14 +53,14 @@ export interface Publication {
 }
 
 export const publications: Publication[] = [
-  // Peer reviewed and accepted (Academic Mindtrek 2026, ACM ICPS, CC BY 4.0).
-  // Matches the academic CV of November 22, 2026: "To appear" with the DOI
-  // until the ACM Digital Library entry goes live.
+  // Peer reviewed and published (Academic Mindtrek 2026, ACM ICPS, CC BY 4.0).
+  // The ACM Digital Library entry went live in late November 2026; the
+  // citation matches the academic CV (pages 281-285).
   {
-    status: "Accepted",
+    status: "Published",
     label: "Peer reviewed · Academic Mindtrek 2026 · ACM",
     citation:
-      "Intiser, M. A., Olsson, T., & Pakpour Haji Agha, A. (2026). *Recall-grounded scenarios: An approach for studying longitudinal user experiences in short sessions*. In Proceedings of the 29th International Academic Mindtrek. ACM. To appear. https://doi.org/10.1145/3843148.3859356",
+      "Intiser, M. A., Olsson, T., & Pakpour Haji Agha, A. (2026). *Recall-grounded scenarios: An approach for studying longitudinal user experiences in short sessions*. In Proceedings of the 29th International Academic Mindtrek Conference (pp. 281–285). ACM. https://doi.org/10.1145/3843148.3859356",
     detail:
       "The method behind the M.Sc. thesis: participants recall an earlier period of their lives and use a prototype as that earlier self, so one short session can reach an experience that unfolded over months.",
     href: "/publications/recall-grounded-scenarios",
@@ -68,7 +70,7 @@ export const publications: Publication[] = [
       slug: "recall-grounded-scenarios",
       title: "Recall-Grounded Scenarios: An Approach for Studying Longitudinal User Experiences in Short Sessions",
       authors: ["Md Aseer Intiser", "Thomas Olsson", "Amir Pakpour Haji Agha"],
-      venue: "29th International Academic Mindtrek (Mindtrek 2026)",
+      venue: "29th International Academic Mindtrek Conference (Mindtrek '26)",
       publisher: "ACM",
       date: "2026/10/27",
       // Verbatim from the camera-ready paper.
@@ -85,6 +87,7 @@ export const publications: Publication[] = [
       ],
       pdf: "/papers/intiser-2026-recall-grounded-scenarios.pdf",
       doi: "10.1145/3843148.3859356",
+      pages: { first: "281", last: "285" },
       licence: "Creative Commons Attribution 4.0 International",
     },
   },

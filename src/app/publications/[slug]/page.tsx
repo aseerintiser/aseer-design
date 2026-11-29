@@ -51,6 +51,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     citation_keywords: page.keywords.join("; "),
   };
   if (page.doi) citation.citation_doi = page.doi;
+  if (page.pages) {
+    citation.citation_firstpage = page.pages.first;
+    citation.citation_lastpage = page.pages.last;
+  }
 
   return {
     title: page.title,
