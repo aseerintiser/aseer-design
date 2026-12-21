@@ -19,6 +19,29 @@ export const metadata: Metadata = {
   description:
     "Md Aseer Intiser, HCI researcher: trust and affect in human-AI interaction. Publications, the M.Sc. thesis, methods and education.",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/research-profile" },
+  openGraph: {
+    type: "profile",
+    url: "/research-profile",
+    title: "Md Aseer Intiser · Research profile",
+    description:
+      "HCI researcher. M.Sc. in Human-Technology Interaction, Tampere University, with Distinction. Publications, thesis and academic CV.",
+    images: [
+      {
+        url: "/og/research-profile.png",
+        width: 1200,
+        height: 627,
+        alt: "Research profile card for Md Aseer Intiser",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Md Aseer Intiser · Research profile",
+    description:
+      "HCI researcher. M.Sc. in Human-Technology Interaction, Tampere University, with Distinction.",
+    images: ["/og/research-profile.png"],
+  },
 };
 
 const label = "font-[family-name:var(--font-mono)] text-[0.6875rem] tracking-[0.14em] text-[var(--color-text-muted)] uppercase";
