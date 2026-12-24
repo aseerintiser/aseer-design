@@ -96,7 +96,7 @@ export const trailers: Record<string, Trailer> = {
     "15 students used my first Lumi. Trust grew slowly, with a real price range, a working link to TOAS and a clear summary.",
     "Then it named a housing office that does not exist. Trust broke in one moment. Illustrative: the events happened, the heights are not measured.",
     "So I rebuilt it around one rule. No proof, no claim.",
-    "35 official pages, read again every night. Every fact shows its proof. And you can check it yourself.",
+    "It answers only from 35 official pages. Every fact shows its proof. And you can check it yourself.",
     "Lumi. Built to be checked. A research prototype, built from my master's thesis. lumi.aseer.design",
   ]),
   "cultural-festival-platform": trailer(

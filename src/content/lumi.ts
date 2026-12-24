@@ -138,7 +138,7 @@ export const answerSteps = [
     id: "search",
     name: "Search",
     title: "Lumi searches the official text",
-    text: "It keeps the text of 35 official pages and reads them again every night. It compares words and meaning, so “What do I pay before I move in?” can find “security fee”.",
+    text: "It keeps the text of 35 official pages. It compares words and meaning, so “What do I pay before I move in?” can find “security fee”.",
   },
   {
     id: "write",
