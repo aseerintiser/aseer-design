@@ -6,6 +6,7 @@ import { Heading } from "@/components/ui/Heading";
 import { Text } from "@/components/ui/Text";
 import { MetaRow } from "@/components/ui/MetaRow";
 import { Stage, type StageMedia } from "@/components/ui/Stage";
+import { Button } from "@/components/ui/Button";
 import { EvidenceChip } from "@/components/ui/EvidenceChip";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { HoverStage } from "@/components/home/HoverStage";
@@ -84,7 +85,7 @@ export function CaseStudyLayout({ caseStudy }: { caseStudy: CaseStudy }) {
   const next = nextSlug ? projectSummaries.find((project) => project.slug === nextSlug) : undefined;
 
   return (
-    <article>
+    <article className="overflow-x-clip">
       {/* Printed copies say where they came from and how to reach Aseer. */}
       <p className="hidden border-b border-[#999] pb-2 font-[family-name:var(--font-mono)] text-[9pt] text-[#444] print:flex print:justify-between">
         <span>
@@ -115,6 +116,20 @@ export function CaseStudyLayout({ caseStudy }: { caseStudy: CaseStudy }) {
           <Text size="lead" className="mt-5 max-w-[var(--measure)] text-[var(--color-text-muted)]">
             {renderInlineMarkdown(caseStudy.oneLineScope)}
           </Text>
+          {caseStudy.heroActions && (
+            <div className="mt-8 flex flex-wrap gap-3 print:hidden">
+              {caseStudy.heroActions.map((action, index) => (
+                <Button
+                  key={action.href}
+                  href={action.href}
+                  variant={index === 0 ? "primary" : "secondary"}
+                  {...(action.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                >
+                  {action.label}
+                </Button>
+              ))}
+            </div>
+          )}
           <div className="mt-10 border-t border-[var(--color-border)] pt-8">
             <MetaRow
               items={metaItems}

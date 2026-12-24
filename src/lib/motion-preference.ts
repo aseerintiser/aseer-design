@@ -1,7 +1,6 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { useReducedMotion } from "motion/react";
 
 /**
  * One site-wide switch for ambient motion: the looping project films on
@@ -71,9 +70,25 @@ export function useMotionPreference(): MotionPreference {
   return useSyncExternalStore(subscribe, getSnapshot, () => null);
 }
 
+const REDUCE = "(prefers-reduced-motion: reduce)";
+
+function subscribeToSystem(listener: () => void) {
+  const query = window.matchMedia(REDUCE);
+  query.addEventListener("change", listener);
+  return () => query.removeEventListener("change", listener);
+}
+
+/** The system setting. The server cannot know it, so the first render
+ * assumes motion and the real answer follows at once. Reading it during
+ * the first render made React throw the page away and draw it again for
+ * everyone with reduced motion. */
+function useSystemReducedMotion() {
+  return useSyncExternalStore(subscribeToSystem, () => window.matchMedia(REDUCE).matches, () => false);
+}
+
 /** Whether ambient loops should play right now. */
 export function useAmbientMotion(): boolean {
   const preference = useMotionPreference();
-  const reduce = useReducedMotion();
+  const reduce = useSystemReducedMotion();
   return preference === "on" || (preference === null && !reduce);
 }

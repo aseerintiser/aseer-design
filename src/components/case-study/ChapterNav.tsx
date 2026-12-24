@@ -4,22 +4,28 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { useAmbientMotion } from "@/lib/motion-preference";
+import type { Companion } from "@/content/chapters";
+import { RailLantern } from "./lumi/LumiLantern";
 import { Tuki } from "./Tuki";
 
 export interface Chapter {
   id: string;
   n: number;
   title: string;
+  /** The chapter sits on the night ground (see CaseStudyBody). */
+  night?: boolean;
 }
 
 interface ChapterNavProps {
   chapters: Chapter[];
   /** The element whose scroll progress the bar shows (the case body). */
   containerId: string;
-  /** A mascot that rides along with the reader (TravelMate's Tuki): it
-   * marks the current chapter on the rail like a "you are here" stop on
-   * a transit line, and rides the progress bar on small screens. */
-  companion?: "tuki";
+  /** A character that rides along with the reader: it marks the current
+   * chapter on the rail like a "you are here" stop on a transit line, and
+   * rides the progress bar on small screens. TravelMate's Tuki flies from
+   * stop to stop. Lumi's lantern gains snow with every chapter, and its
+   * light goes on in the night chapter, where Lumi is rebuilt. */
+  companion?: Companion;
 }
 
 /** Tuki hops whenever the chapter changes, flapping while he moves.
@@ -102,6 +108,9 @@ export function ChapterNav({ chapters, containerId, companion }: ChapterNavProps
         onAnimationComplete: () => setFlapping(false),
       }
     : {};
+  const nightRef = useRef<HTMLDivElement>(null);
+  const nightId = chapters.find((chapter) => chapter.night)?.id;
+  const lightAt = chapters.find((chapter) => chapter.night)?.n ?? chapters.length;
   const railItems = useRef<Record<string, HTMLLIElement | null>>({});
   const [stopY, setStopY] = useState<number | null>(null);
 
@@ -116,6 +125,44 @@ export function ChapterNav({ chapters, containerId, companion }: ChapterNavProps
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
   }, [active, companion]);
+
+  // On the night chapter the rail has to be light on dark. A second copy
+  // of it, in the night palette, lies exactly on top and is cut to the
+  // part of the rail that the chapter is behind right now.
+  useEffect(() => {
+    const band = nightId ? document.getElementById(nightId) : null;
+    if (!band) return;
+    let frame = 0;
+    function cut() {
+      frame = 0;
+      const copy = nightRef.current;
+      if (!copy) return;
+      const rail = copy.getBoundingClientRect();
+      const night = band!.getBoundingClientRect();
+      const top = Math.min(rail.height, Math.max(0, night.top - rail.top));
+      const bottom = Math.min(rail.height, Math.max(0, rail.bottom - night.bottom));
+      copy.style.clipPath = `inset(${top}px -2rem ${bottom}px -2rem)`;
+      // Fully inside the chapter there is nothing to cut: the rail itself
+      // takes the night palette, and the copy steps aside.
+      const inside = top === 0 && bottom === 0;
+      const whole = copy.parentElement!;
+      if (inside) whole.dataset.tone = "dark";
+      else delete whole.dataset.tone;
+      whole.style.backgroundColor = inside ? "var(--color-bg)" : "";
+      copy.style.visibility = inside || top + bottom >= rail.height ? "hidden" : "visible";
+    }
+    function onScroll() {
+      if (!frame) frame = window.requestAnimationFrame(cut);
+    }
+    cut();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [nightId]);
 
   useEffect(() => {
     if (!open) return;
@@ -134,6 +181,29 @@ export function ChapterNav({ chapters, containerId, companion }: ChapterNavProps
   }, [open]);
 
   if (chapters.length < 2 || !current) return null;
+
+  const rider = (size: number) =>
+    companion === "lantern" ? (
+      <RailLantern size={size} stage={current.n >= lightAt ? 5 : Math.min(5, current.n)} lit={current.n >= lightAt} drop={motionOn} />
+    ) : (
+      <Tuki size={size} flapping={flapping} />
+    );
+
+  const label = (
+    <p className="font-[family-name:var(--font-mono)] text-[0.6875rem] tracking-[0.14em] text-[var(--color-text-muted)] uppercase">
+      Chapters
+    </p>
+  );
+  const track = (
+    <>
+      <span aria-hidden="true" className="absolute top-0 bottom-0 left-0 w-px bg-[var(--color-border)]" />
+      <span
+        aria-hidden="true"
+        className="absolute top-0 left-0 w-px origin-top bg-[var(--color-text)]"
+        style={{ height: "100%", transform: `scaleY(${progress})` }}
+      />
+    </>
+  );
 
   const list = (onPick?: () => void, rail = false) => (
     <ol className="space-y-1">
@@ -173,30 +243,53 @@ export function ChapterNav({ chapters, containerId, companion }: ChapterNavProps
   return (
     <>
       {/* Wide screens: the rail. */}
-      <nav aria-label="Chapters" className="hidden lg:block print:hidden">
+      <nav aria-label="Chapters" className={cn("hidden lg:block print:hidden", nightId && "relative z-10")}>
         <div className="sticky top-24">
-          <p className="font-[family-name:var(--font-mono)] text-[0.6875rem] tracking-[0.14em] text-[var(--color-text-muted)] uppercase">
-            Chapters
-          </p>
-          <div className="relative mt-4 pl-4">
-            <span aria-hidden="true" className="absolute top-0 bottom-0 left-0 w-px bg-[var(--color-border)]" />
-            <span
+          {label}
+          {nightId && (
+            <div
+              ref={nightRef}
               aria-hidden="true"
-              className="absolute top-0 left-0 w-px origin-top bg-[var(--color-text)]"
-              style={{ height: "100%", transform: `scaleY(${progress})` }}
-            />
+              data-tone="dark"
+              className="pointer-events-none invisible absolute inset-0 z-10 text-[var(--color-text)]"
+            >
+              {label}
+              <div className="relative mt-4 pl-4">
+                {track}
+                <ol className="space-y-1">
+                  {chapters.map((chapter) => (
+                    <li key={chapter.id}>
+                      <span
+                        className={cn(
+                          "flex gap-3 py-1.5 pr-2 text-sm leading-snug",
+                          chapter.id === active ? "text-[var(--color-text)]" : "text-[var(--color-text-muted)]",
+                        )}
+                      >
+                        <span className="w-5 shrink-0 pt-px font-[family-name:var(--font-mono)] text-[0.6875rem] tabular-nums">
+                          {String(chapter.n).padStart(2, "0")}
+                        </span>
+                        <span className={cn(chapter.id === active && "font-medium")}>{chapter.title}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          )}
+          <div className="relative mt-4 pl-4">
+            {track}
             {list(undefined, true)}
             {companion && stopY !== null && (
               <motion.div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-0 left-0 z-10"
-                style={{ x: -14 }}
+                className="pointer-events-none absolute top-0 left-0 z-20"
+                style={{ x: companion === "lantern" ? -23 : -14 }}
                 initial={false}
-                animate={{ y: stopY - 16 }}
+                animate={{ y: stopY - (companion === "lantern" ? 18 : 16) }}
                 transition={motionOn ? { duration: 0.56, ease: [0.33, 1, 0.68, 1] } : { duration: 0 }}
               >
                 <motion.div key={active} {...hop}>
-                  <Tuki size={28} flapping={flapping} />
+                  {rider(companion === "lantern" ? 32 : 28)}
                 </motion.div>
               </motion.div>
             )}
@@ -235,10 +328,10 @@ export function ChapterNav({ chapters, containerId, companion }: ChapterNavProps
             {companion && (
               <span
                 className="pointer-events-none absolute bottom-0.5"
-                style={{ left: `calc(${progress} * (100% - 20px))` }}
+                style={{ left: `calc(${progress} * (100% - ${companion === "lantern" ? 30 : 20}px))` }}
               >
                 <motion.span key={active} className="block" {...hop}>
-                  <Tuki size={20} flapping={flapping} />
+                  {rider(companion === "lantern" ? 24 : 20)}
                 </motion.span>
               </span>
             )}

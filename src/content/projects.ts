@@ -1614,66 +1614,26 @@ const travelMateBody: CaseStudyBlock[] = [
 ];
 
 // ---------------------------------------------------------------------
-// Research track: Lumi (Milestones A-D of the approved Lumi
-// implementation plan; content from Lumi_Case_Study_FINAL.md)
+// Research track: Lumi
 // ---------------------------------------------------------------------
-// Milestone A: full body content using only block types that already
-// existed (heading/paragraph/list/quote). Milestone B added the
-// `revealGroup` block + RevealItem component (tap-to-reveal). Milestone
-// C added `callout`/`divider`/`timeline`/`linkCard`. All four are
-// generic, schema-registered block types, not Lumi-specific -- any
-// future case study can use them as data without new component work.
+// The case study follows the thesis. The copy comes from
+// Lumi_Case_Study_FINAL.md. In December 2026 one chapter was added,
+// "Rebuilding Lumi", for the version built after the study, and the
+// screens were taken again so they can be read.
 //
-// Milestone D (revised): real assets sourced from Appendix F of Aseer's
-// thesis ("Representative Lumi Interaction Screens"), not from live
-// browser captures. The first pass of this milestone used screenshots I
-// captured myself from the live prototype (tweak-big-44404856.figma.site)
-// via browser automation; Aseer judged that pass's image and video
-// quality as too low, and pointed to the thesis appendix as a better
-// source. Every asset below is a crop of an actual Appendix F figure
-// (Aseer supplied the thesis .docx directly; the figures were extracted
-// from word/media/ inside it) -- nothing here is invented, and the crop
-// step only trims the surrounding browser-window padding, it doesn't
-// alter the captured screen itself:
-//   - hero.jpg / thumbnail.jpg: Figure F1 ("Lumi's landing interface as
-//     presented to participants"), cropped two ways (full card for the
-//     case study body, a tighter top portion for ProjectCard's 4:3
-//     media block).
-//   - tampere-housing.jpg: Figure F2 ("Example housing-domain
-//     navigation"), showing TOAS and POAS with the actual
-//     €250-550/month rent range and working outbound links.
-//   - fallback-poster.jpg: Figure F5 ("Example open-ended conversational
-//     support in which the participant moves outside the predefined
-//     click-through path"). This replaces the earlier fallback-demo.mp4
-//     -- that video was a real interaction (I typed an off-script pet
-//     -import question into the live prototype myself), but Appendix F5
-//     is stronger source material for a research case study: it's an
-//     actual study participant's off-script exchange, not my own
-//     re-enactment, and the thesis only preserves it as a single still
-//     frame rather than a recording, so this is now presented as a
-//     static image rather than a click-to-play video. The alt/caption
-//     below describe this exchange (a participant saying they felt
-//     overwhelmed and didn't know what to prioritize, and Lumi's
-//     free-tier fallback layer responding with a structured "Key
-//     points" card), not the pet-import question from the earlier
-//     capture.
+// What is what in public/lumi/ (nothing is invented or redrawn):
+//   - v1-*, close-*: the study prototype (Lumi 1.0), captured from its
+//     unchanged build along the guided path.
+//   - off-script.webp: a crop of thesis Figure F5, a real participant's
+//     exchange.
+//   - early-*: two design directions for Lumi 2.0 that were let go.
+//   - v2-*, answer.webp: Lumi 2.0 (lumi.aseer.design).
+// The pairs and the six steps live in content/lumi.ts.
 //
-// One thing remains deliberately deferred, flagged rather than faked:
-// the seven-themes findings diagram in "What we found" does NOT use
-// `revealGroup`, unlike the seven principles in "What it means" which
-// do: the copy itself says the full analysis behind those seven themes
-// "is reserved for future academic publication," so there's no real
-// per-theme text yet to reveal. Needs a decision from Aseer (what, if
-// anything, each theme can say publicly) before that piece can be
-// built.
+// Rules for this page: participants used only Lumi 1.0, so no finding is
+// about 2.0. Call 2.0 a research prototype, never a product. The full
+// analysis behind the seven themes stays reserved for publication.
 const lumiBody: CaseStudyBlock[] = [
-  {
-    type: "image",
-    src: "/lumi/hero.jpg",
-    width: 723,
-    height: 1034,
-    alt: "The Lumi landing screen: a chat assistant introducing itself and offering six topics -- student housing, healthcare, working while studying, residence permits, university services, and banking.",
-  },
   { type: "heading", level: 3, text: "The problem" },
   {
     type: "paragraph",
@@ -1685,7 +1645,7 @@ const lumiBody: CaseStudyBlock[] = [
   },
   {
     type: "paragraph",
-    text: "One participant in my study put it simply. Talking about their first months in the country, they said it \"often feels like you're just left here... you are kind of lost.\"",
+    text: "One participant put it simply when they talked about their first months in the country.",
   },
   {
     type: "quote",
@@ -1733,7 +1693,19 @@ const lumiBody: CaseStudyBlock[] = [
   },
 
 
-  { type: "heading", level: 3, text: "Building Lumi" },
+  {
+    type: "linkCard",
+    text: "Take a participant's seat for three minutes",
+    href: "https://lumi.aseer.design/study/step-in",
+  },
+
+  { type: "heading", level: 3, text: "Building Lumi 1.0" },
+  {
+    type: "figure",
+    key: "lumi-first-version",
+    title: "Lumi 1.0",
+    caption: "The version used in the study. The sessions were online, and most participants used it on a computer.",
+  },
   {
     type: "paragraph",
     text: "The first version of Lumi worked well when people clicked through its guided structure. It failed the moment someone typed a question outside that structure, and in the pilot sessions, that happened often enough to break the interaction entirely. If I'd run the main study on that version, I would have lost the exact moments I was there to study: real, unscripted moments of doubt and confidence, every time someone went off-script.",
@@ -1747,20 +1719,18 @@ const lumiBody: CaseStudyBlock[] = [
     text: "Every screen followed the same design logic: real institutions named directly (TOAS for housing, Kela for benefits, YTHS for healthcare), links out to their official pages, and short, scannable summaries instead of long paragraphs. Then I watched what happened when real people relied on it.",
   },
   {
-    type: "image",
-    src: "/lumi/tampere-housing.jpg",
-    width: 1596,
-    height: 1103,
-    alt: "The 'Student housing in Tampere' screen, showing TOAS and POAS with their typical rent range (€250-550/month) and working links out to their official application sites.",
-    caption: "Real institutions, named directly, with working links out to their official sites.",
+    type: "figure",
+    key: "lumi-close-ups",
+    title: "The design logic, up close",
+    caption: "Three parts of one real answer about student housing in Tampere.",
   },
   {
     type: "image",
-    src: "/lumi/fallback-poster.jpg",
-    width: 1596,
-    height: 1087,
-    alt: "A participant telling Lumi they felt overwhelmed after moving to Finland and didn't know what to prioritize -- a question outside the guided click-through path -- and Lumi's AI fallback answering in the same visual voice as the guided flow: a full paragraph response plus a Key points card covering housing, residence permits, and banking.",
-    caption: "A real study participant going off-script, and Lumi's actual fallback response.",
+    src: "/lumi/off-script.webp",
+    width: 796,
+    height: 899,
+    alt: "A participant telling Lumi they felt overwhelmed after moving to Finland and didn't know what to prioritize, a question outside the guided path, and Lumi's AI layer answering in the same visual voice: a full paragraph, then a Key points card covering housing, residence permits, and banking.",
+    caption: "A real study participant going off-script, and Lumi's actual response.",
   },
 
   { type: "heading", level: 3, text: "What we found" },
@@ -1801,7 +1771,7 @@ const lumiBody: CaseStudyBlock[] = [
   { type: "divider" },
   {
     type: "paragraph",
-    text: "A second pattern stood out almost as strongly. Vague reassurance didn't move people. Specific facts did. When Lumi gave one participant a real price range for student housing, they said it plainly: \"I was immediately motivated... attracted to the price.\"",
+    text: "A second pattern stood out almost as strongly. Vague reassurance didn't move people. Specific facts did. When Lumi gave one participant a real price range for student housing, the reaction was immediate.",
   },
   {
     type: "quote",
@@ -1829,74 +1799,70 @@ const lumiBody: CaseStudyBlock[] = [
     type: "paragraph",
     text: "The clearest output of this research is a set of seven design principles for building trustworthy conversational AI in high-stakes settings, not just for Lumi, but for any assistant operating in this kind of context. Each one traces back to something that actually happened in the study, not just intuition.",
   },
-  // Milestone B: the seven principles as a tap-to-reveal graphic,
-  // grouped into the same three dimensions the copy itself names. Label
-  // stays visible by default (the scan); detail (already-written
-  // rationale, not new content) reveals on demand. This is the one
-  // place in Lumi that uses `revealGroup` -- the findings diagram in
-  // "What we found" deliberately does not, see the file-level comment
-  // above for why.
+  // Each principle opens the version participants used beside the version
+  // built from what they showed (content/lumi.ts).
   {
     type: "figure",
-    title: "Seven design principles for trustworthy conversational AI",
-    caption: "Grouped by what made trust possible, what kept it honest, and where it needs protecting. Select a principle to read it.",
-    blocks: [
-      {
-        type: "revealGroup",
-        groups: [
-          {
-            heading: "What made trust possible",
-            items: [
-              {
-                label: "Source-anchored",
-                detail: "Every claim traceable to a real, named authority.",
-              },
-              {
-                label: "Structurally minimal",
-                detail: "Calm and scannable, never overwhelming.",
-              },
-            ],
-          },
-          {
-            heading: "What kept trust honest",
-            items: [
-              {
-                label: "Scope-stated",
-                detail: "Honest about what it does and doesn't cover.",
-              },
-              {
-                label: "Verification-supporting",
-                detail: "Designed for people who will double-check it, not against them.",
-              },
-            ],
-          },
-          {
-            heading: "Where trust needs protecting",
-            items: [
-              {
-                label: "Hallucination-conservative",
-                detail:
-                  "Built to fail safely, not confidently, the direct lesson from the one moment trust broke in this study.",
-              },
-              {
-                label: "Vulnerability-aware",
-                detail: "Sensitive to who's asking and why.",
-              },
-              {
-                label: "Action-closing",
-                detail: "Orientation isn't enough. It should help people actually act.",
-              },
-            ],
-          },
-        ],
-      },
-    ],
+    key: "lumi-principles",
+    title: "Seven design principles for trustworthy conversational AI, before and after",
+    caption:
+      "Select a principle to compare. Real screens of both prototypes, at phone size so the text stays readable. Participants used only Lumi 1.0.",
   },
 
   {
     type: "paragraph",
-    text: "This research also contributes to how trust itself is understood in human-AI interaction, extending an existing academic framework in ways I'm continuing to develop toward publication. The seven principles are what I'd build from that understanding today. The next test is building them into something people rely on before they ever have a reason to doubt it.",
+    text: "This research also contributes to how trust itself is understood in human-AI interaction, extending an existing academic framework in ways I'm continuing to develop toward publication. The seven principles were what I would build from that understanding. So I built them.",
   },
+
+  { type: "heading", level: 3, text: "Rebuilding Lumi", tone: "night" },
+  {
+    type: "paragraph",
+    text: "The study left me with one hard lesson: a single invented answer can undo everything before it. So Lumi 2.0 is built around one rule.",
+  },
+  { type: "interactive", key: "lumi-rule" },
+  {
+    type: "paragraph",
+    text: "It is a working research prototype. It answers from 35 official pages, shows the exact sentence behind each fact, and says so when it finds none. It covers student housing in ten cities or areas, banking and student healthcare.",
+  },
+  {
+    type: "paragraph",
+    text: "The small lantern is a *lumilyhty*, a Finnish pile of snowballs with a light inside. In Lumi the light has one meaning: an official source was found.",
+  },
+  {
+    type: "figure",
+    key: "lumi-devices",
+    title: "Lumi 2.0 on a computer and on a phone",
+    caption:
+      "On the computer, the student compares the answer with the official sentence. On the phone, two official pages disagree, so Lumi shows both.",
+  },
+  { type: "heading", level: 4, text: "Behind one answer" },
+  {
+    type: "paragraph",
+    text: "When a question needs the AI, nothing it writes is trusted on its own. Follow one question through the six steps.",
+  },
+  {
+    type: "figure",
+    key: "lumi-steps",
+    title: "One question, six steps",
+    caption: "The mistake in step 4 is from a real test run.",
+  },
+  { type: "heading", level: 4, text: "What I let go of" },
+  {
+    type: "paragraph",
+    text: "The first ideas looked richer. Each one pulled attention away from the answer, so I kept removing things until only the proof was left.",
+  },
+  {
+    type: "figure",
+    key: "lumi-directions",
+    title: "Two early designs, and the one that stayed",
+    caption: "I led the research, the design and every decision, with Claude as an AI pair designer and for the code.",
+  },
+  { type: "heading", level: 4, text: "What this version does not prove" },
+  {
+    type: "paragraph",
+    text: "Students have not tested Lumi 2.0 yet, so I cannot say that they would trust it more. That is the next study: both versions side by side, with some answers wrong on purpose, to see if people trust Lumi when it is right and doubt it when it is not.",
+  },
+  { type: "linkCard", text: "Try the prototype", href: "https://lumi.aseer.design" },
 
   { type: "heading", level: 3, text: "Reflection" },
   {
@@ -1919,27 +1885,20 @@ const lumiBody: CaseStudyBlock[] = [
   { type: "heading", level: 3, text: "Go deeper" },
   {
     type: "paragraph",
-    text: "This project is part of my Master's thesis, [[completed at Tampere University and graded 5/5|grade]]. I'm preparing parts of this study for academic publication, so a few details stay under wraps for now, but I'm glad to share more directly.",
+    text: "This project is my Master's thesis, [[completed at Tampere University and graded 5/5|grade]]. The full text is public. The study method has its own peer-reviewed paper, published by ACM at Academic Mindtrek 2026.",
   },
   {
     type: "paragraph",
-    text: "The full thesis and a working demo of the prototype are available on request.",
+    text: "I'm preparing more of this study for academic publication, so a few details stay under wraps for now, but I'm glad to share more directly.",
   },
+  { type: "linkCard", text: "Read the thesis", href: "https://urn.fi/URN:NBN:fi:tuni-202606087129" },
+  { type: "linkCard", text: "Read the ACM paper", href: "/publications/recall-grounded-scenarios" },
+  { type: "linkCard", text: "See the code of Lumi 2.0", href: "https://github.com/aseerintiser/lumi" },
   {
     type: "citation",
     label: "Cite this thesis",
     text: "Intiser, M. A. (2026). *Affective dimensions of trust in conversational AI: A qualitative study of international students navigating public services in Finland* [Master's thesis, Tampere University].",
     note: "M.Sc. in Human-Technology Interaction · June 2026 · graded 5/5",
-  },
-  // Milestone C: a real, working action (a mailto: link reusing the
-  // site's own contact email, not a fabricated URL) instead of a bare
-  // sentence, so this reads as a genuine invitation per the final
-  // copy's own note. The label is UI microcopy for the affordance
-  // itself, not case-study narrative content.
-  {
-    type: "linkCard",
-    text: "Request the thesis & a demo",
-    href: `mailto:${site.email}?subject=${encodeURIComponent("Lumi: thesis and demo request")}`,
   },
 ];
 
@@ -3289,7 +3248,11 @@ export const caseStudies: CaseStudy[] = [
     // Final intro paragraph from Lumi_Case_Study_FINAL.md, replacing the
     // earlier one-line placeholder summary.
     oneLineScope:
-      "Lumi is a conversational AI prototype I designed to help international students find their way through Finnish public services. This case study covers what happened when I studied real newcomers using it, and what that revealed about how trust in AI actually works.",
+      "Lumi is a conversational AI prototype I designed to help international students find their way through Finnish public services. This case study covers what happened when I studied real newcomers using it, and what that revealed about how trust in AI actually works. It ends with the version I rebuilt from those findings.",
+    heroActions: [
+      { label: "Read the study", href: "#ch-the-study" },
+      { label: "Try the prototype", href: "https://lumi.aseer.design" },
+    ],
     meta: {
       // "Sole researcher and designer" is the final copy's own header
       // wording (previously "Researcher & designer (solo, supervised)").
@@ -3302,7 +3265,7 @@ export const caseStudies: CaseStudy[] = [
       role: "Sole researcher and designer",
       team: "Supervised by Prof. Thomas Olsson and Amir Pakpour Haji Agha",
       duration: "2025 – 2026",
-      tools: "Figma (prototype), Atlas.ti",
+      tools: "Figma, Atlas.ti, Next.js, Postgres",
     },
     // Card film: the no-text cut of this project's trailer (see
     // content/trailers.ts), made from its real screens.
@@ -3312,7 +3275,7 @@ export const caseStudies: CaseStudy[] = [
       width: 960,
       height: 720,
       wide: { src: "/loops/lumi-card-wide.mp4", poster: "/loops/lumi-card-wide.webp", width: 1600, height: 900 },
-      alt: "A short film of Lumi: the prototype's home and chat screens, an off-script question, and the trust line from the study rising slowly and breaking fast.",
+      alt: "A short film of Lumi: a snow lantern lights up, its light searches a wall of official pages, and the sentence it finds becomes the proof under an answer, on a phone and on a computer.",
     },
     nextCaseStudy: {
       title: "Multimodal Robot Interaction (RoboCarnival)",

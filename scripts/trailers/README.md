@@ -43,3 +43,16 @@ python3 render-film.py card 1200 900 convay-mobile-app-revamp-card-1200x900.mp4 
 ```
 
 Geist and Noto Sans Bengali are bundled in `convay-mobile/fonts/`. The homepage trailer's Convay Mobile clip takes 1.0–4.15 s of the card film.
+
+## Lumi (December 2026)
+
+Lumi's films no longer come from `specs.js` (its old `lumi` spec is kept only for reference). They live in `lumi/`. `film.html` is the whole trailer as one timeline. The screens in it are HTML snapshots of Lumi 2.0 and captures of the study prototype (Lumi 1.0) along its guided path. `pages.json` holds the title of each of the 35 official pages and one short sentence from some of them.
+
+```
+cd scripts/trailers/lumi
+python3 -m http.server 3301 &
+python3 render.py 0 1020 film      # the 34 s trailer, 1920x1080
+python3 card.py 0; python3 card.py 1   # the card loop without titles, 4:3 (k*.mp4) and 16:9 (w*.mp4), in two halves
+```
+
+The web copies are 1600x900 (trailer and wide card) and 960x720 (card). The first scene of the card is its strongest, because the homepage reel shows each film for seven seconds.

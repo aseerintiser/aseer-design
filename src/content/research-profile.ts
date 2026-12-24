@@ -75,7 +75,7 @@ export const researchProfile = {
     ],
     // Section 3.11 and the discussion of the thesis.
     limits:
-      "One university, retrospective accounts, and a single hallucination event behind the breakdown finding. The themes are one mapping of the space, to be tested across other institutions and over time.",
+      "One university, retrospective accounts, and a single hallucination event behind the breakdown finding. The themes are one mapping of the space, to be tested across other institutions and over time. I have since rebuilt Lumi around the seven principles below. That version has not been tested with students yet.",
     // The seven principles from the Lumi case study, details shortened.
     principles: [
       {

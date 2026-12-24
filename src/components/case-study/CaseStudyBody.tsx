@@ -22,6 +22,11 @@ import { AnnotatedScreen } from "./AnnotatedScreen";
 import { ScreenPlayer } from "./ScreenPlayer";
 import { CostChart } from "./CostChart";
 import { ChapterNav, type Chapter } from "./ChapterNav";
+import { LumiRule } from "./lumi/LumiRule";
+import { LumiPrinciples } from "./lumi/LumiPrinciples";
+import { LumiSteps } from "./lumi/LumiSteps";
+import { LumiCloseUps, LumiDevices, LumiDirections, LumiFirstVersion } from "./lumi/LumiFigures";
+import type { Companion } from "@/content/chapters";
 import { ParticipantsFigure } from "@/components/research/ParticipantsFigure";
 import { StudyDesignFigure } from "@/components/research/StudyDesignFigure";
 import { CopyText } from "@/components/ui/CopyText";
@@ -34,6 +39,7 @@ import { cn, slugify } from "@/lib/utils";
  * rather than a generic data-driven block like revealGroup/timeline). */
 const interactiveComponents = {
   "lumi-trust-asymmetry": TrustAsymmetryDemo,
+  "lumi-rule": LumiRule,
   "peri-simulator": PeriSimulator,
 } as const;
 
@@ -43,6 +49,12 @@ const figureComponents = {
   "lumi-participants": ParticipantsFigure,
   "lumi-study-design": StudyDesignFigure,
   "lumi-trust-asymmetry": TrustAsymmetryDemo,
+  "lumi-first-version": LumiFirstVersion,
+  "lumi-close-ups": LumiCloseUps,
+  "lumi-principles": LumiPrinciples,
+  "lumi-devices": LumiDevices,
+  "lumi-directions": LumiDirections,
+  "lumi-steps": LumiSteps,
 } as const;
 
 /** "Figure 3." before a caption, on research pages. */
@@ -428,7 +440,7 @@ export function CaseStudyBody({
   claims,
 }: {
   /** The chapter rail's mascot, if the project has one (see ChapterNav). */
-  companion?: "tuki";
+  companion?: Companion;
   blocks: CaseStudyBlock[];
   /** Evidence notes for the claims marked in the text (see EvidenceLayer). */
   claims?: Record<string, ClaimNote>;
@@ -493,7 +505,7 @@ export function CaseStudyBody({
     if (!section.heading.text) return { ...section, id: undefined, n: 0 };
     n += 1;
     const id = `ch-${slugify(section.heading.text)}`;
-    chapters.push({ id, n, title: section.heading.text });
+    chapters.push({ id, n, title: section.heading.text, night: section.heading.tone === "night" });
     return { ...section, id, n };
   });
 
@@ -510,7 +522,12 @@ export function CaseStudyBody({
             key={index}
             id={section.id}
             aria-labelledby={section.id ? `${section.id}-title` : undefined}
-            className={cn("scroll-mt-32 lg:scroll-mt-24", index > 0 && "mt-16 md:mt-24")}
+            data-tone={section.heading.tone === "night" ? "dark" : undefined}
+            className={cn(
+              "scroll-mt-32 lg:scroll-mt-24",
+              index > 0 && "mt-16 md:mt-24",
+              section.heading.tone === "night" && "night-chapter scroll-mt-14 py-16 md:py-24 lg:scroll-mt-14",
+            )}
           >
             {section.id && (
               <header className="mb-2 max-w-[var(--measure)]">

@@ -655,6 +655,148 @@ mark.ask-hit {
   }
 }
 
+/* Phone screens side by side: a row to swipe on small screens (the next
+   screen always peeks in), an ordinary grid from 640px up. */
+@media (max-width: 639px) {
+  .swipe-row {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+  }
+  .swipe-row > * {
+    flex: 0 0 17.5rem;
+    scroll-snap-align: start;
+  }
+}
+
+/* A chapter on the night ground, edge to edge, inside the paper body. The
+   shadow paints the sides and the clip keeps it to the chapter's own
+   height, so nothing scrolls sideways. */
+.night-chapter {
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: 0 0 0 100vmax var(--color-bg);
+  clip-path: inset(0 -100vmax);
+}
+.night-chapter + section {
+  margin-top: 4rem;
+}
+
+/* Lumi's snow lantern (see case-study/lumi). Unlit snow is cool and dim;
+   the light warms it. */
+.lumi-ball {
+  fill: #c3cede;
+  stroke: #5f6f8a;
+  stroke-width: 5;
+  transition: fill 700ms ease;
+}
+.lumi-flame {
+  fill: transparent;
+}
+.lumi-door {
+  fill: transparent;
+}
+.lumi-glow {
+  opacity: 0;
+}
+.lumi-lantern[data-lit] .lumi-ball {
+  fill: #ffffff;
+}
+.lumi-lantern[data-lit] .lumi-flame {
+  fill: #ffb02e;
+  animation: lumi-light 900ms ease-out both;
+}
+.lumi-lantern[data-lit] .lumi-door {
+  fill: #ffe9b8;
+}
+.lumi-lantern[data-lit] .lumi-glow {
+  opacity: 0.22;
+}
+.lumi-rule::before {
+  content: "";
+  position: absolute;
+  right: -14rem;
+  bottom: -20rem;
+  width: 52rem;
+  height: 46rem;
+  background: radial-gradient(closest-side, rgb(255 190 90 / 0.3), rgb(255 190 90 / 0.09) 52%, transparent);
+  opacity: 0;
+  transition: opacity 1600ms ease-out;
+  pointer-events: none;
+}
+.lumi-rule[data-lit]::before {
+  opacity: 1;
+}
+.lumi-big-light {
+  opacity: 0;
+}
+.lumi-big-snow {
+  filter: brightness(0.5) saturate(0.7);
+  transition: filter 1100ms ease-out;
+}
+.lumi-rim {
+  opacity: 0;
+  transition: opacity 1100ms ease-out;
+}
+.lumi-big[data-lit] .lumi-big-light {
+  opacity: 1;
+  animation: lumi-light 900ms ease-out both;
+}
+.lumi-big[data-lit] .lumi-big-snow {
+  filter: none;
+}
+.lumi-big[data-lit] .lumi-rim {
+  opacity: 1;
+}
+/* A flame that catches: on, almost out, then steady. */
+@keyframes lumi-light {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.8;
+  }
+  34% {
+    opacity: 0.25;
+  }
+  60%,
+  100% {
+    opacity: 1;
+  }
+}
+.lumi-side {
+  animation: lumi-swap 260ms var(--ease-entrance);
+}
+@keyframes lumi-swap {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lumi-lantern .lumi-flame,
+  .lumi-big .lumi-big-light,
+  .lumi-side {
+    animation: none !important;
+  }
+  .lumi-ball,
+  .lumi-rule::before,
+  .lumi-big-snow,
+  .lumi-rim {
+    transition: none;
+  }
+}
+@media print {
+  .night-chapter {
+    box-shadow: none;
+    clip-path: none;
+  }
+  .lumi-rule::before {
+    display: none;
+  }
+}
+
 /* Ask the portfolio: the assistant's mark. Three highlighter strokes, the
    same yellow that means "this has a source" across the site, so the
    assistant reads as part of the evidence system rather than a character.

@@ -91,11 +91,13 @@ export const trailers: Record<string, Trailer> = {
     "04, Never secret: recording always lights up. What others see: the light is on. Always.",
     "Peri. The real world comes first.",
   ]),
-  lumi: trailer("lumi", "Trailer for Lumi, made from the prototype's real screens and the study's main finding.", [
-    "Trust forms slowly. And breaks fast.",
-    "01, The prototype: real institutions, named directly, with links to their official sites.",
-    "02, Off-script: when people went off-script, a constrained AI layer kept Lumi steady.",
-    "03, The finding: 15 students. Trust rose in small moments, then one broken link reset it. The moments shown are a working link to TOAS, an accurate price range, a precise, scannable summary, and then a housing provider that doesn't exist.",
+  lumi: trailer("lumi", "Trailer for Lumi, made from the real screens of both prototypes and the study's main finding.", [
+    "“It often feels like you're just left here... you are kind of lost.” A student, about arriving in Finland.",
+    "15 students used my first Lumi. Trust grew slowly, with a real price range, a working link to TOAS and a clear summary.",
+    "Then it named a housing office that does not exist. Trust broke in one moment. Illustrative: the events happened, the heights are not measured.",
+    "So I rebuilt it around one rule. No proof, no claim.",
+    "35 official pages, read again every night. Every fact shows its proof. And you can check it yourself.",
+    "Lumi. Built to be checked. A research prototype, built from my master's thesis. lumi.aseer.design",
   ]),
   "cultural-festival-platform": trailer(
     "arenewberg",

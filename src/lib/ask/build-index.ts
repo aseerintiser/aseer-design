@@ -1,5 +1,6 @@
 import type { CaseStudy, CaseStudyBlock } from "@/content/types";
 import { caseStudies } from "@/content/projects";
+import { answerSteps, principlePairs } from "@/content/lumi";
 import { inShort } from "@/content/inShort";
 import { about } from "@/content/about";
 import { site } from "@/content/site";
@@ -201,6 +202,15 @@ export function buildAskIndex(): Passage[] {
           break;
         case "figure":
           add({ ...base, text: [block.title, block.caption].filter(Boolean).join(". ") });
+          // Two Lumi figures keep their words in content/lumi.ts.
+          if (block.key === "lumi-principles") {
+            principlePairs.forEach((pair) =>
+              add({ ...base, section: `${section} · ${pair.group}`, text: `${pair.label}: ${pair.detail} In Lumi 2.0: ${pair.after.line}` }),
+            );
+          }
+          if (block.key === "lumi-steps") {
+            answerSteps.forEach((step) => add({ ...base, text: `${step.name}: ${step.title}. ${step.text}` }));
+          }
           block.blocks?.forEach(visit);
           break;
         case "details":

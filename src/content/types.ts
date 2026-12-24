@@ -141,7 +141,16 @@ export type CaseStudyBlock =
        * measured values: a short note saying what is real and what is
        * not, shown under the caption so nobody mistakes it for data. */
       illustrative?: string;
-      key?: "lumi-participants" | "lumi-study-design" | "lumi-trust-asymmetry";
+      key?:
+        | "lumi-participants"
+        | "lumi-study-design"
+        | "lumi-trust-asymmetry"
+        | "lumi-first-version"
+        | "lumi-close-ups"
+        | "lumi-principles"
+        | "lumi-devices"
+        | "lumi-directions"
+        | "lumi-steps";
       blocks?: CaseStudyBlock[];
     }
   | {
@@ -166,7 +175,14 @@ export type CaseStudyBlock =
       summary: string;
       blocks: CaseStudyBlock[];
     }
-  | { type: "heading"; level: 3 | 4; text: string }
+  | {
+      type: "heading";
+      level: 3 | 4;
+      text: string;
+      /** A level-3 heading can put its whole chapter on the night ground,
+       * for the one turn in a story that deserves it (Lumi's rebuild). */
+      tone?: "night";
+    }
   | {
       type: "paragraph";
       text: string;
@@ -390,7 +406,7 @@ export type CaseStudyBlock =
        * into. Use sparingly, one real, well-earned moment, not a
        * pattern to reach for often. */
       type: "interactive";
-      key: "lumi-trust-asymmetry" | "peri-simulator";
+      key: "lumi-trust-asymmetry" | "lumi-rule" | "peri-simulator";
     };
 
 /**
@@ -465,6 +481,8 @@ export interface CaseStudy extends ProjectSummary {
    * next instead of the page dead-ending (01_Audit.md finding). Kept as
    * a per-case-study field rather than a Footer change specifically so
    * it doesn't touch the shared Footer component or any other page. */
+  /** Up to two buttons in the case hero: read, or try the thing itself. */
+  heroActions?: { label: string; href: string }[];
   nextCaseStudy?: { title: string; href: string };
   /** Convay AI for Physical Meetings rebuild: decorative publication
    * marks for the shared "Convay at a Glance" References & Mentions

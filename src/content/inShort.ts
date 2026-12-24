@@ -62,7 +62,7 @@ export const inShort: Record<string, InShort> = {
     decision:
       "Add a constrained AI layer under the guided design, so off-script questions would not break the study.",
     result:
-      "Trust formed slowly and could vanish in one moment. The study produced seven design principles for trustworthy conversational AI.",
+      "Trust formed slowly and could vanish in one moment. The study produced seven design principles for trustworthy conversational AI, and I rebuilt Lumi on them.",
     evidence: { text: "Thesis graded 5/5", source: "Tampere University's grade for the M.Sc. thesis this study belongs to (Human-Technology Interaction, June 2026)." },
   },
   // The short version; The idea; Designing for trust; Accessibility, measured.

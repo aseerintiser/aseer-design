@@ -16,10 +16,12 @@ export interface Chapter {
   tint: string;
   /** "photo" gets the shared film-like grade; "screen" is shown as is. */
   medium: "screen" | "photo";
-  /** A mascot that rides the chapter rail (see ChapterNav). Only
-   * TravelMate has one: Tuki, from the app itself. */
-  companion?: "tuki";
+  /** A character from the project itself that rides the chapter rail (see
+   * ChapterNav): TravelMate's bird, and Lumi's snow lantern. */
+  companion?: Companion;
 }
+
+export type Companion = "tuki" | "lantern";
 
 const convay: Chapter = { name: "Convay", tint: "#3d3191", medium: "screen" };
 
@@ -27,7 +29,7 @@ export const chapters: Record<string, Chapter> = {
   "convay-mobile-app-revamp": convay,
   "convay-ai-for-physical-meetings": convay,
   "convay-design-system": convay,
-  lumi: { name: "Lumi", tint: "#0a8f99", medium: "screen" },
+  lumi: { name: "Lumi", tint: "#0a8f99", medium: "screen", companion: "lantern" },
   "cultural-festival-platform": { name: "aRENEWberg", tint: "#2f9e62", medium: "screen" },
   peri: { name: "Peri", tint: "#0f7a5c", medium: "screen" },
   "travelmate-ai": { name: "TravelMate", tint: "#b53724", medium: "screen", companion: "tuki" },

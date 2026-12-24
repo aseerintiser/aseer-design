@@ -33,6 +33,13 @@ export interface Evidence {
  */
 export const heroReel = [
   {
+    slug: "lumi",
+    href: "/research/lumi",
+    tab: "Lumi",
+    title: "Lumi",
+    meta: "M.Sc. thesis, Tampere University · 2025–26",
+  },
+  {
     slug: "convay-mobile-app-revamp",
     href: "/work/convay-mobile-app-revamp",
     tab: "Convay Mobile",
@@ -59,13 +66,6 @@ export const heroReel = [
     tab: "TravelMate",
     title: "TravelMate",
     meta: "Self-directed concept · 2025, redesigned 2026",
-  },
-  {
-    slug: "lumi",
-    href: "/research/lumi",
-    tab: "Lumi",
-    title: "Lumi",
-    meta: "M.Sc. thesis, Tampere University · 2025–26",
   },
 ] as const;
 
@@ -137,8 +137,8 @@ export const lumiFeature = {
   // Lumi case study intro and study section: designed Lumi, then studied
   // 15 international students using it.
   outcome:
-    "I designed a conversational AI guide to Finnish public services, then studied how 15 newcomers came to trust it, or stopped.",
-  role: "Sole researcher and designer · supervised by Prof. Thomas Olsson",
+    "I designed a conversational AI guide to Finnish public services, then studied how 15 newcomers came to trust it, or stopped. Then I rebuilt it so that every answer shows its proof.",
+  role: "Sole researcher and designer · supervised by Prof. Thomas Olsson · method published by ACM",
   evidence: { text: "Thesis graded 5/5", source: "Tampere University's grade for the M.Sc. thesis this study belongs to (Human-Technology Interaction, June 2026)." } as Evidence,
   cta: "Read the study",
 };
