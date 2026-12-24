@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>Game difficulty cover</title>
+<!-- Card art for "Tailoring Game Difficulty to Player Types": a game's
+difficulty menu beside the survey's 28 players. Two are lit because 2 of 28
+said they switch difficulty often (1) or always (1). ?wide for 16:9. -->
+<style>
+@font-face{font-family:N;src:url(newsreader.woff2);font-weight:200 800}
+@font-face{font-family:P;src:url(plexmono.woff2);font-weight:500}
+*{box-sizing:border-box;margin:0}
+body{width:1600px;height:1200px;overflow:hidden;position:relative;color:#f2f0ea;background:#0e0e0c radial-gradient(115% 85% at 50% 6%,color-mix(in oklab,#3346a8 66%,#0e0e0c) 0%,color-mix(in oklab,#3346a8 28%,#0e0e0c) 52%,#0e0e0c 100%)}
+.menu{position:absolute;left:176px;top:244px}
+.l{font:500 30px/1 P;letter-spacing:.14em;text-transform:uppercase;color:#b9bdd3}
+.o{font:400 208px/1 N;font-optical-sizing:auto;letter-spacing:-.035em;display:block;width:max-content;height:236px;padding:22px 34px 0 30px;margin-left:-30px;color:rgb(242 240 234/.4)}
+.menu .l{margin-bottom:30px}
+.cur{position:absolute;left:-108px;top:366px;width:56px;fill:#ffd84a}
+.on{background:#ffd84a;color:#14120a}
+.players{position:absolute;right:112px;top:244px;width:400px}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:27px 0;margin-top:46px}
+.g svg{width:70px;height:70px;shape-rendering:crispEdges;fill:rgb(242 240 234/.34)} .g .hit{fill:#ffd84a}
+.players .l{white-space:nowrap}
+.wide{width:1920px;height:1080px}
+.wide .menu{left:216px;top:146px}.wide .players{right:120px;top:146px;width:690px}
+.wide .g{grid-template-columns:repeat(7,1fr);gap:60px 0;margin-top:62px}.wide .g svg{width:80px;height:80px}
+.f{margin-top:64px;font:400 46px/1.25 N;color:#f2f0ea;display:none}.wide .f{display:block}
+</style><body>
+<div class="menu"><p class="l">Difficulty</p><svg class="cur" viewBox="0 0 7 9" shape-rendering="crispEdges"><path d="M0 0h2v1h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-2z"/></svg><span class="o">Easy</span><span class="o on">Medium</span><span class="o">Hard</span></div>
+<div class="players"><p class="l">28 players</p><div class="g"></div><p class="f">Two change it often or always.</p></div>
+<script>
+if(location.search=='?wide')document.body.className='wide';
+const hit=document.body.className?[10,18]:[9,18];
+document.querySelector('.g').innerHTML=Array.from({length:28},(_,i)=>`<svg viewBox="0 0 10 10" class="${hit.includes(i)?'hit':''}"><path fill-rule="evenodd" d="M3 0h4v1h1v3h-1v1h2v1h1v2h-1v-1h-1v3h-2v-2h-2v2h-2v-3h-1v1h-1v-2h1v-1h2v-1h-1v-3h1zM4 2v1h1v-1zM6 2v1h1v-1z"/></svg>`).join('');
+</script>

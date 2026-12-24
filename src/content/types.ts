@@ -48,9 +48,9 @@ export interface ProjectSummary {
      * Without it, Low Power Mode, reduced motion or a slow connection
      * leaves the card blank. */
     poster?: string;
-    /** A 16:9 cut of the same film for a card that spans a full row, so
+    /** A 16:9 cut of the same film or still for a card that spans a full row, so
      * the 4:3 film isn't cropped and stretched to fill it. */
-    wide?: { src: string; poster: string; width: number; height: number };
+    wide?: { src: string; poster?: string; width: number; height: number };
   };
 }
 

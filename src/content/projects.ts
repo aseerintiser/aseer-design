@@ -3388,29 +3388,18 @@ export const caseStudies: CaseStudy[] = [
       duration: "2023",
       tools: "Online survey (Google Forms), descriptive statistics",
     },
-    // Custom editorial cover, purpose-built for this card (later
-    // milestone): none of the four research charts crop into a legible
-    // 4:3 thumbnail, and the source material explicitly excludes an
-    // in-body hero/cover image (the original article's cover was a
-    // licensed stock photo). A hand-built SVG (public/game-difficulty/
-    // thumbnail.svg, ~5KB, kept alongside as the editable source)
-    // combines a game-controller silhouette with a difficulty/player-
-    // type bar chart and a 28-dot survey-respondent field -- one
-    // cohesive visual, built entirely from this file's own design
-    // tokens (dark-mode bg/text values, --color-accent, the same
-    // feTurbulence grain technique globals.css already uses site-wide)
-    // rather than a generic stock or AI-generated graphic. Shipped as a
-    // rasterized PNG (2000x1500, optimized ~180KB) rather than the raw
-    // SVG: next/image's built-in optimizer rejects local SVGs by
-    // default (a Next.js security default, not a bug), and every other
-    // thumbnail in this file is already a raster asset -- PNG keeps
-    // this one consistent with that existing convention instead of
-    // requiring a next.config.ts change for a single image.
+    // Custom cover, purpose-built for this case: none of the four charts
+    // crop into a legible card, and the source material excludes the
+    // original article's stock photo. A game's difficulty menu beside the
+    // survey's 28 players. Two are lit because 2 of 28 said they switch
+    // difficulty often (1) or always (1). Source and render script are in
+    // scripts/game-difficulty-cover/, 4:3 for cards and 16:9 for the hero.
     thumbnail: {
-      src: "/game-difficulty/thumbnail.png",
-      width: 2000,
-      height: 1500,
-      alt: "Editorial illustration: a game controller silhouette beside an ascending bar chart with player-type markers, over a dark gradient with a scattered field of 28 dots representing survey respondents.",
+      src: "/game-difficulty/players.jpg",
+      width: 1600,
+      height: 1200,
+      wide: { src: "/game-difficulty/players-wide.jpg", width: 1920, height: 1080 },
+      alt: "A game's difficulty menu with Easy, Medium and Hard, and Medium highlighted. Beside it, 28 small pixel players, two of them lit: the two who said they change difficulty often or always.",
     },
     // Last case study in the chain -- closes the loop back to the
     // flagship that opened it, rather than dead-ending, so there's

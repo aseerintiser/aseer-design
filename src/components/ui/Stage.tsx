@@ -11,7 +11,7 @@ export interface StageMedia {
   height: number;
   alt: string;
   poster?: string;
-  wide?: { src: string; poster: string; width: number; height: number };
+  wide?: { src: string; poster?: string; width: number; height: number };
 }
 
 interface StageProps {
@@ -44,7 +44,7 @@ export function Stage({
   className,
 }: StageProps) {
   const style = { "--stage-tint": chapter.tint } as CSSProperties;
-  // A full-row card plays the film's 16:9 cut when it has one, at every
+  // A full-row card or hero shows the media's 16:9 cut when it has one, at every
   // width, instead of cropping the 4:3 card film.
   const film = shape === "wide" && media.wide ? { ...media, ...media.wide } : media;
 
@@ -62,10 +62,10 @@ export function Stage({
           <LoopVideo src={film.src} poster={film.poster} alt={film.alt} width={film.width} height={film.height} />
         ) : (
           <Image
-            src={media.src}
-            width={media.width}
-            height={media.height}
-            alt={media.alt}
+            src={film.src}
+            width={film.width}
+            height={film.height}
+            alt={film.alt}
             sizes={sizes}
             priority={priority}
             className={cn(
