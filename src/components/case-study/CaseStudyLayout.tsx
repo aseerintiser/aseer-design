@@ -84,6 +84,24 @@ export function CaseStudyLayout({ caseStudy }: { caseStudy: CaseStudy }) {
   const nextSlug = caseStudy.nextCaseStudy?.href.split("/").pop();
   const next = nextSlug ? projectSummaries.find((project) => project.slug === nextSlug) : undefined;
 
+  // A case with something to try opens with the film, so it shows on the
+  // first screen; its details follow underneath.
+  const filmFirst = Boolean(caseStudy.heroActions && trailer);
+  const meta = (
+    <div className={filmFirst ? "mt-10" : "mt-10 border-t border-[var(--color-border)] pt-8"}>
+      <MetaRow
+        items={metaItems}
+        className={
+          metaItems.length > 5
+            ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
+            : metaItems.length > 4
+              ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
+              : undefined
+        }
+      />
+    </div>
+  );
+
   return (
     <article className="overflow-x-clip">
       {/* Printed copies say where they came from and how to reach Aseer. */}
@@ -130,21 +148,10 @@ export function CaseStudyLayout({ caseStudy }: { caseStudy: CaseStudy }) {
               ))}
             </div>
           )}
-          <div className="mt-10 border-t border-[var(--color-border)] pt-8">
-            <MetaRow
-              items={metaItems}
-              className={
-                metaItems.length > 5
-                  ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
-                  : metaItems.length > 4
-                    ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
-                    : undefined
-              }
-            />
-          </div>
+          {!filmFirst && meta}
         </Container>
         {(trailer || still) && (
-          <Container className="mt-12 pb-12 md:mt-16 md:pb-16">
+          <Container className={filmFirst ? "mt-10" : "mt-12 pb-12 md:mt-16 md:pb-16"}>
             {trailer ? (
               <CaseTrailer trailer={trailer} />
             ) : (
@@ -161,6 +168,7 @@ export function CaseStudyLayout({ caseStudy }: { caseStudy: CaseStudy }) {
             )}
           </Container>
         )}
+        {filmFirst && <Container className="pb-12 md:pb-16">{meta}</Container>}
       </header>
 
       {/* 2. In short */}
@@ -169,6 +177,27 @@ export function CaseStudyLayout({ caseStudy }: { caseStudy: CaseStudy }) {
           <p className="font-[family-name:var(--font-mono)] text-[0.6875rem] tracking-[0.14em] text-[var(--color-text-muted)] uppercase">
             In short{minutes ? ` · ${minutes} min read` : ""}
           </p>
+          {summary.headline && (
+            <div className="mt-5 mb-10 grid items-end gap-x-12 gap-y-8 lg:grid-cols-12">
+              <p className="font-[family-name:var(--font-display)] text-[length:var(--text-h1)] leading-[1.05] font-[420] tracking-[-0.02em] lg:col-span-7">
+                {summary.headline}
+              </p>
+              {summary.facts && (
+                <ul className="grid grid-cols-3 gap-x-5 lg:col-span-5">
+                  {summary.facts.map((fact) => (
+                    <li key={fact.href}>
+                      <a href={fact.href} className="group block min-h-11">
+                        <span className="block font-[family-name:var(--font-display)] text-[length:var(--text-h1)] leading-none">{fact.figure}</span>
+                        <span className="mt-2 block text-sm leading-snug underline decoration-[var(--color-border-strong)] underline-offset-4 group-hover:decoration-[var(--color-text)]">
+                          {fact.label}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
           <dl className="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
             {[
               { label: "The problem", value: summary.problem },

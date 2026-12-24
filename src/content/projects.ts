@@ -1634,7 +1634,12 @@ const travelMateBody: CaseStudyBlock[] = [
 // about 2.0. Call 2.0 a research prototype, never a product. The full
 // analysis behind the seven themes stays reserved for publication.
 const lumiBody: CaseStudyBlock[] = [
-  { type: "heading", level: 3, text: "The problem" },
+  { type: "heading", level: 3, text: "The problem", takeaway: "Newcomers have to guess how a new country works." },
+  {
+    type: "quote",
+    text: "Often feels like you're just left here... you are kind of lost.",
+    attribution: "A study participant, on arriving without guidance",
+  },
   {
     type: "paragraph",
     text: "Moving to a new country means learning a system nobody explains to you. Where to register. Which office handles what. Which number on a form actually matters.",
@@ -1642,15 +1647,6 @@ const lumiBody: CaseStudyBlock[] = [
   {
     type: "paragraph",
     text: "Finland's public services are, on paper, well organized. In practice, newcomers still have to piece the sequence together themselves: asking a friend, searching in English on a Finnish institution's website, or guessing.",
-  },
-  {
-    type: "paragraph",
-    text: "One participant put it simply when they talked about their first months in the country.",
-  },
-  {
-    type: "quote",
-    text: "Often feels like you're just left here... you are kind of lost.",
-    attribution: "A study participant, on arriving without guidance",
   },
   {
     type: "paragraph",
@@ -1663,11 +1659,24 @@ const lumiBody: CaseStudyBlock[] = [
     caption: "Each mark is one of the 15 participants; filled marks are the 14 who described it.",
   },
 
-  { type: "heading", level: 3, text: "The study" },
+  {
+    type: "heading",
+    level: 3,
+    text: "The study",
+    takeaway: "15 students, four real situations, one question: what makes trust grow or break?",
+  },
   {
     type: "paragraph",
     text: "I designed Lumi to test a specific question: when an AI assistant helps someone through an unfamiliar, high-stakes system, what actually makes them trust it, or stop trusting it?",
   },
+  {
+    type: "figure",
+    key: "lumi-study-design",
+    title: "Study design",
+    caption: "Two pilot sessions changed the prototype before the main study, its sessions and the analysis.",
+  },
+
+
   {
     type: "paragraph",
     text: "To find out, [[I recruited 15 international students at Tampere University|participants]] who had personally navigated these systems as newcomers, and ran single-session studies with each of them. Every session lasted about 35 minutes and moved through four real scenarios: student housing, banking, healthcare, and university services. Before and after each session, I asked participants to describe what they felt, not just what they thought.",
@@ -1680,26 +1689,18 @@ const lumiBody: CaseStudyBlock[] = [
     type: "paragraph",
     text: "Two pilot sessions came first. They showed me exactly where the prototype broke, and that shaped everything I built next.",
   },
-  // Milestone C: labels/detail drawn only from facts already stated in
-  // the paragraphs above (2 pilot sessions; 15 participants, ~35 minutes
-  // each) -- not new information, just the same facts in the final
-  // copy's own requested "compact pilot-to-final iteration timeline"
-  // shape.
-  {
-    type: "figure",
-    key: "lumi-study-design",
-    title: "Study design",
-    caption: "Two pilot sessions changed the prototype before the main study, its sessions and the analysis.",
-  },
-
-
   {
     type: "linkCard",
     text: "Take a participant's seat for three minutes",
     href: "https://lumi.aseer.design/study/step-in",
   },
 
-  { type: "heading", level: 3, text: "Building Lumi 1.0" },
+  {
+    type: "heading",
+    level: 3,
+    text: "Building Lumi 1.0",
+    takeaway: "The pilot sessions broke it, so I added a limited AI layer underneath.",
+  },
   {
     type: "figure",
     key: "lumi-first-version",
@@ -1708,11 +1709,11 @@ const lumiBody: CaseStudyBlock[] = [
   },
   {
     type: "paragraph",
-    text: "The first version of Lumi worked well when people clicked through its guided structure. It failed the moment someone typed a question outside that structure, and in the pilot sessions, that happened often enough to break the interaction entirely. If I'd run the main study on that version, I would have lost the exact moments I was there to study: real, unscripted moments of doubt and confidence, every time someone went off-script.",
+    text: "The first version of Lumi worked well when people clicked through its guided structure. **It failed the moment someone typed a question outside that structure,** and in the pilot sessions, that happened often enough to break the interaction entirely. If I'd run the main study on that version, I would have lost the exact moments I was there to study: real, unscripted moments of doubt and confidence, every time someone went off-script.",
   },
   {
     type: "paragraph",
-    text: "So I added a constrained AI layer underneath the structured design, one that could handle open-ended questions while keeping Lumi's tone and shape consistent. This carried its own risk: a second system, however well constrained, could easily have felt like two different assistants stitched together, or introduced new failures of its own. I tested it carefully before the main study began, and in practice, the transition held up. Typing a question outside the guided path felt like a natural continuation of the same conversation, not a handoff to something else.",
+    text: "**So I added a constrained AI layer underneath the structured design,** one that could handle open-ended questions while keeping Lumi's tone and shape consistent. This carried its own risk: a second system, however well constrained, could easily have felt like two different assistants stitched together, or introduced new failures of its own. I tested it carefully before the main study began, and in practice, the transition held up. Typing a question outside the guided path felt like a natural continuation of the same conversation, not a handoff to something else.",
   },
   {
     type: "paragraph",
@@ -1733,7 +1734,7 @@ const lumiBody: CaseStudyBlock[] = [
     caption: "A real study participant going off-script, and Lumi's actual response.",
   },
 
-  { type: "heading", level: 3, text: "What we found" },
+  { type: "heading", level: 3, text: "What we found", takeaway: "Trust grew in small moments and could disappear in one." },
   {
     type: "paragraph",
     text: "Trust didn't behave the way I expected going in.",
@@ -1741,6 +1742,15 @@ const lumiBody: CaseStudyBlock[] = [
   {
     type: "paragraph",
     text: "It formed slowly, in small moments: an official link that worked, a price range that matched what someone already expected, a summary that read as precise instead of vague. Each one added a little more confidence.",
+  },
+  // The clearest finding, right under the lines that describe it. The line
+  // draws itself once, so it can be understood without a click.
+  {
+    type: "figure",
+    key: "lumi-trust-asymmetry",
+    title: "Trust forms slowly and breaks fast",
+    caption: "Three moments that built trust in the study, then the invented provider that reset it.",
+    illustrative: "the events happened in the study; the heights are not measured",
   },
   // Milestone C: the case study's one pivotal moment gets its own
   // visual weight (Callout) rather than blending into the surrounding
@@ -1754,24 +1764,10 @@ const lumiBody: CaseStudyBlock[] = [
     type: "paragraph",
     text: "That asymmetry, slow to form, fast to break, turned out to be the clearest finding of the study.",
   },
-  // Interactive milestone: this exact idea (a small interactive trust
-  // demo) was first proposed for the homepage hero, rejected there for
-  // overweighting one project and duplicating the "Featured work /
-  // Featured research" section (see Hero-Craftsmanship-Review.md and the
-  // conversation that followed), and kept for the one place it actually
-  // belongs: right here, immediately after the finding it demonstrates,
-  // built entirely from facts already stated in this case study.
-  {
-    type: "figure",
-    key: "lumi-trust-asymmetry",
-    title: "Trust forms slowly and breaks fast",
-    caption: "Add the moments that built trust in the study, then the broken link that reset it.",
-    illustrative: "the events happened in the study; the heights are not measured",
-  },
   { type: "divider" },
   {
     type: "paragraph",
-    text: "A second pattern stood out almost as strongly. Vague reassurance didn't move people. Specific facts did. When Lumi gave one participant a real price range for student housing, the reaction was immediate.",
+    text: "A second pattern stood out almost as strongly. **Vague reassurance didn't move people. Specific facts did.** When Lumi gave one participant a real price range for student housing, the reaction was immediate.",
   },
   {
     type: "quote",
@@ -1794,7 +1790,7 @@ const lumiBody: CaseStudyBlock[] = [
     text: "These patterns fell into three broad areas: what made trust possible in the first place, how people managed it moment to moment, and where it eventually broke down. Across the study, they organized into seven themes. *(The full analysis behind these themes is reserved for future academic publication.)*",
   },
 
-  { type: "heading", level: 3, text: "What it means" },
+  { type: "heading", level: 3, text: "What it means", takeaway: "Seven principles for AI that people have to rely on." },
   {
     type: "paragraph",
     text: "The clearest output of this research is a set of seven design principles for building trustworthy conversational AI in high-stakes settings, not just for Lumi, but for any assistant operating in this kind of context. Each one traces back to something that actually happened in the study, not just intuition.",
@@ -1835,6 +1831,7 @@ const lumiBody: CaseStudyBlock[] = [
     caption:
       "On the computer, the student compares the answer with the official sentence. On the phone, two official pages disagree, so Lumi shows both.",
   },
+  { type: "linkCard", text: "Try the prototype", href: "https://lumi.aseer.design" },
   { type: "heading", level: 4, text: "Behind one answer" },
   {
     type: "paragraph",
@@ -1862,9 +1859,8 @@ const lumiBody: CaseStudyBlock[] = [
     type: "paragraph",
     text: "Students have not tested Lumi 2.0 yet, so I cannot say that they would trust it more. That is the next study: both versions side by side, with some answers wrong on purpose, to see if people trust Lumi when it is right and doubt it when it is not.",
   },
-  { type: "linkCard", text: "Try the prototype", href: "https://lumi.aseer.design" },
 
-  { type: "heading", level: 3, text: "Reflection" },
+  { type: "heading", level: 3, text: "Reflection", takeaway: "What this study can say, and what it cannot." },
   {
     type: "aside",
     label: "Limitations",
@@ -1877,9 +1873,11 @@ const lumiBody: CaseStudyBlock[] = [
     type: "paragraph",
     text: "If I ran this again, I'd recruit across more than one university, and stress-test the fallback layer harder before the real sessions began.",
   },
+  { type: "paragraph", text: "What stayed with me most is simple." },
   {
-    type: "paragraph",
-    text: "What stayed with me most is simple. An AI system doesn't earn trust once. It earns it constantly, and it can lose it instantly.",
+    type: "quote",
+    size: "large",
+    text: "An AI system doesn't earn trust once. It earns it constantly, and it can lose it instantly.",
   },
 
   { type: "heading", level: 3, text: "Go deeper" },
@@ -3248,7 +3246,7 @@ export const caseStudies: CaseStudy[] = [
     // Final intro paragraph from Lumi_Case_Study_FINAL.md, replacing the
     // earlier one-line placeholder summary.
     oneLineScope:
-      "Lumi is a conversational AI prototype I designed to help international students find their way through Finnish public services. This case study covers what happened when I studied real newcomers using it, and what that revealed about how trust in AI actually works. It ends with the version I rebuilt from those findings.",
+      "I designed an AI guide to Finnish public services and studied how 15 international students came to trust it, or stopped. Then I rebuilt it from what they showed me.",
     heroActions: [
       { label: "Read the study", href: "#ch-the-study" },
       { label: "Try the prototype", href: "https://lumi.aseer.design" },

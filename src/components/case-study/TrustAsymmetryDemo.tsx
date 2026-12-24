@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
 import { Button } from "@/components/ui/Button";
 import { easing, story } from "@/lib/motion";
+import { useAmbientMotion } from "@/lib/motion-preference";
 
 /**
  * Lumi's clearest finding, made interactive: trust is slow to form and
@@ -17,7 +18,9 @@ import { easing, story } from "@/lib/motion";
  *
  * The finding is in the motion as well as the shape. Each real signal
  * adds a segment that climbs over 1.2 s (story speed, rise); a broken
- * claim drops the line in 140 ms (story speed, break). It is the same
+ * claim drops the line in 140 ms (story speed, break). When the figure
+ * first comes into view it plays the whole story once, so a reader who
+ * only scrolls past still sees the finding; then it is theirs to use. It is the same
  * rhythm as the trust-line mark, because the mark came from this finding.
  */
 
@@ -26,6 +29,8 @@ type EventId = "link" | "price" | "summary" | "break";
 interface TrustEvent {
   id: EventId;
   label: string;
+  /** Two or three words beside the point on the line. */
+  short: string;
   response: string;
   delta?: number;
 }
@@ -34,6 +39,7 @@ const POSITIVE: TrustEvent[] = [
   {
     id: "link",
     label: "A working link to TOAS",
+    short: "Working link",
     response:
       "An official link that actually loaded. Small, but it's exactly this kind of moment that built trust in the study.",
     delta: 22,
@@ -41,6 +47,7 @@ const POSITIVE: TrustEvent[] = [
   {
     id: "price",
     label: "An accurate price range",
+    short: "Real price",
     response:
       "\"I was immediately motivated... attracted to the price.\" Trust keeps forming, one small proof at a time.",
     delta: 22,
@@ -48,6 +55,7 @@ const POSITIVE: TrustEvent[] = [
   {
     id: "summary",
     label: "A precise, scannable summary",
+    short: "Clear summary",
     response:
       "Vague reassurance didn't move people in this study. Specific, checkable facts did, and this is one of them.",
     delta: 18,
@@ -57,6 +65,7 @@ const POSITIVE: TrustEvent[] = [
 const BREAK: TrustEvent = {
   id: "break",
   label: "A housing provider that doesn't exist",
+    short: "Invented provider",
   response:
     "This actually happened once, in the real study. Lumi named a housing provider that doesn't exist. The participant clicked the link. Nothing loaded. Trust didn't fade after that, it reset, instantly.",
 };
@@ -97,7 +106,10 @@ function segmentPath(from: Point, to: Point, fromIndex: number) {
 }
 
 export function TrustAsymmetryDemo() {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = !useAmbientMotion();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const touched = useRef(false);
+  const [auto, setAuto] = useState(true);
   const counter = useRef(1);
   const eventCount = useRef(0);
   const [points, setPoints] = useState<Point[]>([{ key: 0, level: BASELINE }]);
@@ -114,7 +126,41 @@ export function TrustAsymmetryDemo() {
     setResponse(event.response);
   }
 
+  function pick(event: TrustEvent) {
+    if (!touched.current) {
+      touched.current = true;
+      setAuto(false);
+    }
+    add(event);
+  }
+
+  // The story, once.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const timers: number[] = [];
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+        if (touched.current) return;
+        [...POSITIVE, BREAK].forEach((event, index) => {
+          const wait = shouldReduceMotion ? 0 : 300 + index * 1150 + (event.id === "break" ? 700 : 0);
+          timers.push(window.setTimeout(() => !touched.current && add(event), wait));
+        });
+      },
+      { threshold: 0.45 },
+    );
+    observer.observe(root);
+    return () => {
+      observer.disconnect();
+      timers.forEach((timer) => window.clearTimeout(timer));
+    };
+  }, [shouldReduceMotion]);
+
   function reset() {
+    touched.current = true;
+    setAuto(false);
     eventCount.current = 0;
     setPoints([{ key: counter.current++, level: BASELINE }]);
     setResponse(null);
@@ -125,13 +171,13 @@ export function TrustAsymmetryDemo() {
   const events = points.filter((point) => point.event);
 
   return (
-    <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-7">
+    <div ref={rootRef} className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-7">
       <p className="font-[family-name:var(--font-mono)] text-[0.6875rem] tracking-[0.14em] text-[var(--color-text-muted)] uppercase">
         Try it yourself
       </p>
       <p className="mt-2 max-w-[var(--measure)] text-[var(--color-text)]">
-        Every option below happened in the study. Add a few real signals, then see what one broken
-        claim does.
+        Every option below happened in the study. Start again, add a few real signals, then see what one
+        broken claim does.
       </p>
 
       <div className="mt-6">
@@ -181,6 +227,26 @@ export function TrustAsymmetryDemo() {
             ) : null,
           )}
 
+          {points.map((point, index) => {
+            if (!point.event) return null;
+            const isBreak = point.event.id === "break";
+            const last = index === SLOTS - 1;
+            return (
+              <motion.text
+                key={`t-${point.key}`}
+                x={last ? x(index) : isBreak ? x(index) + 12 : x(index) - 10}
+                y={y(point.level) - (isBreak && last ? 14 : isBreak ? -4 : 14)}
+                textAnchor={last || !isBreak ? "end" : "start"}
+                className={`hidden text-[13px] font-medium sm:block ${isBreak ? "fill-[var(--color-text)]" : "fill-[var(--color-text-muted)]"}`}
+                initial={shouldReduceMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: isBreak ? 0.1 : 0.7, duration: 0.3 }}
+              >
+                {point.event.short}
+              </motion.text>
+            );
+          })}
+
           <motion.circle
             r={6}
             fill="var(--color-signal)"
@@ -200,17 +266,17 @@ export function TrustAsymmetryDemo() {
       </div>
 
       {/* The same outcome, for anyone not looking at the line. */}
-      <p aria-live="polite" className="mt-4 min-h-12 text-sm text-[var(--color-text)]">
+      <p aria-live={auto ? "off" : "polite"} className="mt-4 min-h-12 text-sm text-[var(--color-text)]">
         {response ?? "Pick a real moment from the study below."}
       </p>
 
       <div className="mt-4 flex flex-wrap gap-2">
         {POSITIVE.map((event) => (
-          <Button key={event.id} type="button" variant="secondary" size="sm" withArrow={false} onClick={() => add(event)}>
+          <Button key={event.id} type="button" variant="secondary" size="sm" withArrow={false} onClick={() => pick(event)}>
             {event.label}
           </Button>
         ))}
-        <Button type="button" variant="secondary" size="sm" withArrow={false} onClick={() => add(BREAK)}>
+        <Button type="button" variant="secondary" size="sm" withArrow={false} onClick={() => pick(BREAK)}>
           {BREAK.label}
         </Button>
         {events.length > 0 && (
@@ -219,7 +285,7 @@ export function TrustAsymmetryDemo() {
             onClick={reset}
             className="px-2 font-[family-name:var(--font-mono)] text-xs tracking-[0.12em] text-[var(--color-text-muted)] uppercase underline-offset-4 hover:text-[var(--color-text)] hover:underline"
           >
-            Reset
+            Start again
           </button>
         )}
       </div>

@@ -182,6 +182,9 @@ export type CaseStudyBlock =
       /** A level-3 heading can put its whole chapter on the night ground,
        * for the one turn in a story that deserves it (Lumi's rebuild). */
       tone?: "night";
+      /** The chapter in one line, under its title. Someone who reads only
+       * titles and these lines still gets the whole story. */
+      takeaway?: string;
     }
   | {
       type: "paragraph";

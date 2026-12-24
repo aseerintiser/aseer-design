@@ -14,6 +14,10 @@ export interface InShort {
   decision: string;
   result: string;
   evidence: Evidence;
+  /** The one thing to remember, set large above the four details. */
+  headline?: string;
+  /** Numbers that lead into the chapters. */
+  facts?: { figure: string; label: string; href: string }[];
 }
 
 export const inShort: Record<string, InShort> = {
@@ -56,13 +60,19 @@ export const inShort: Record<string, InShort> = {
   },
   // The problem; Building Lumi; What we found; What it means; Go deeper.
   lumi: {
+    headline: "Trust grew slowly. One invented answer could break it.",
+    facts: [
+      { figure: "15", label: "students in the study", href: "#ch-the-study" },
+      { figure: "7", label: "design principles", href: "#ch-what-it-means" },
+      { figure: "1", label: "rule for the new version", href: "#ch-rebuilding-lumi" },
+    ],
     problem:
       "Newcomers to Finland have to piece public services together themselves: asking friends, searching, or guessing.",
     role: "Sole researcher and designer, for my M.Sc. thesis at Tampere University.",
     decision:
       "Add a constrained AI layer under the guided design, so off-script questions would not break the study.",
     result:
-      "Trust formed slowly and could vanish in one moment. The study produced seven design principles for trustworthy conversational AI, and I rebuilt Lumi on them.",
+      "Trust formed in small moments, and in one session an invented answer reset it at once. The study produced seven design principles, and I rebuilt Lumi on them.",
     evidence: { text: "Thesis graded 5/5", source: "Tampere University's grade for the M.Sc. thesis this study belongs to (Human-Technology Interaction, June 2026)." },
   },
   // The short version; The idea; Designing for trust; Accessibility, measured.

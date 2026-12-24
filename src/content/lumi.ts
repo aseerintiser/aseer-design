@@ -10,6 +10,9 @@ import type { ScreenImage } from "./types";
  */
 export interface PrinciplePair {
   label: string;
+  /** The principle as a plain instruction. It leads, because the seven
+   * thesis names look alike at a glance. */
+  plain: string;
   group: string;
   detail: string;
   /** Two moments cannot be shown well as a screen, so they are words. */
@@ -23,6 +26,7 @@ export const principlePairs: PrinciplePair[] = [
   {
     group: "What made trust possible",
     label: "Source-anchored",
+    plain: "Show the source",
     detail: "Every claim traceable to a real, named authority.",
     before: {
       line: "A real price range, but no source beside it.",
@@ -36,6 +40,7 @@ export const principlePairs: PrinciplePair[] = [
   {
     group: "What made trust possible",
     label: "Structurally minimal",
+    plain: "Keep it calm",
     detail: "Calm and scannable, never overwhelming.",
     before: {
       line: "Clear cards, but five steps and a summary at once.",
@@ -49,6 +54,7 @@ export const principlePairs: PrinciplePair[] = [
   {
     group: "What kept trust honest",
     label: "Scope-stated",
+    plain: "Say what you cover",
     detail: "Honest about what it does and doesn't cover.",
     before: {
       line: "What Lumi was, and what it used, stood in a separate window.",
@@ -62,6 +68,7 @@ export const principlePairs: PrinciplePair[] = [
   {
     group: "What kept trust honest",
     label: "Verification-supporting",
+    plain: "Help people check",
     detail: "Designed for people who will double-check it, not against them.",
     before: {
       line: "A link to the office. The student had to find the right page there.",
@@ -75,6 +82,7 @@ export const principlePairs: PrinciplePair[] = [
   {
     group: "Where trust needs protecting",
     label: "Hallucination-conservative",
+    plain: "Never guess",
     detail: "Built to fail safely, not confidently, the direct lesson from the one moment trust broke in this study.",
     before: {
       line: "In one session, it named a housing provider that does not exist.",
@@ -89,6 +97,7 @@ export const principlePairs: PrinciplePair[] = [
   {
     group: "Where trust needs protecting",
     label: "Vulnerability-aware",
+    plain: "Notice who is asking",
     detail: "Sensitive to who's asking and why.",
     before: {
       line: "Kind words, then a long answer, to a student who felt overwhelmed.",
@@ -103,6 +112,7 @@ export const principlePairs: PrinciplePair[] = [
   {
     group: "Where trust needs protecting",
     label: "Action-closing",
+    plain: "End with an action",
     detail: "Orientation isn't enough. It should help people actually act.",
     before: {
       line: "It explained the steps, then offered another topic.",

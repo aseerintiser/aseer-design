@@ -537,6 +537,11 @@ export function CaseStudyBody({
                 <Heading level={2} id={`${section.id}-title`} className="mt-2">
                   {section.heading.text}
                 </Heading>
+                {section.heading.takeaway && (
+                  <p className="mt-3 mb-6 font-[family-name:var(--font-display)] text-[length:var(--text-h3)] leading-snug text-balance text-[var(--color-text-muted)]">
+                    {renderInlineMarkdown(section.heading.takeaway)}
+                  </p>
+                )}
               </header>
             )}
             {section.body.map((block, blockIndex) => {
