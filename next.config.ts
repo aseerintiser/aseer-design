@@ -42,6 +42,10 @@ const nextConfig: NextConfig = {
     loaderFile: "./src/lib/image-loader.ts",
     imageSizes: imageWidths.small,
     deviceSizes: imageWidths.large,
+    // Vercel keeps /_next/image open even with a custom loader, so old links
+    // held by search bots could still use the quota. Allowing one path that
+    // does not exist turns every such request away.
+    localPatterns: [{ pathname: "/image-optimization-is-off", search: "" }],
   },
 };
 
