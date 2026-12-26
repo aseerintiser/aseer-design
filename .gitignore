@@ -10,6 +10,9 @@
 /.next/
 /out/
 
+# image sizes made by scripts/build-images.mjs
+/public/optimized/
+
 # production
 /build
 

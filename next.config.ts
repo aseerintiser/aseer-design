@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import imageWidths from "./src/lib/image-widths.json";
 
 /**
  * Old links from the Framer version of aseer.design, sent to their pages
@@ -35,9 +36,12 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    formats: ["image/avif", "image/webp"],
-    // All images are self-hosted in public/ (the Framer CDN copies moved
-    // to public/media/framer/ in Phase 0), so no remote hosts are allowed.
+    // Sizes are made at build time by scripts/build-images.mjs, not by
+    // Vercel's Image Optimization, which is capped on the free plan.
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    imageSizes: imageWidths.small,
+    deviceSizes: imageWidths.large,
   },
 };
 
